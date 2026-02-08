@@ -14,6 +14,8 @@ interface GameContextProps {
     wrongCount: number;
     incrementCorrect: () => void;
     incrementWrong: () => void;
+    playerName: string;
+    setPlayerName: (name: string) => void;
 }
 
 const GameContext = createContext<GameContextProps | undefined>(undefined);
@@ -23,7 +25,18 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const [score, setScore] = useState(0);
     const [correctCount, setCorrectCount] = useState(0);
     const [wrongCount, setWrongCount] = useState(0);
+
+    // Initialize playerName from localStorage
+    const [playerName, setPlayerNameState] = useState(() => {
+        return localStorage.getItem('playerName') || '';
+    });
+
     const sounds = useSounds();
+
+    const setPlayerName = (name: string) => {
+        setPlayerNameState(name);
+        localStorage.setItem('playerName', name);
+    };
 
     const addScore = (points: number) => {
         setScore((prev) => prev + points);
@@ -50,6 +63,8 @@ export const GameProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         wrongCount,
         incrementCorrect,
         incrementWrong,
+        playerName,
+        setPlayerName,
     };
 
     return <GameContext.Provider value={value}>{children}</GameContext.Provider>;

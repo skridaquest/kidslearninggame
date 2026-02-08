@@ -5,7 +5,7 @@ import { useGame } from '../context/GameContext.js';
 import { GameState } from '../types.js';
 
 const MainMenu: React.FC = () => {
-    const { setGameState, sounds } = useGame();
+    const { setGameState, sounds, playerName, setPlayerName } = useGame();
 
     return (
         <div className="min-h-screen flex flex-col font-display overflow-x-hidden relative">
@@ -30,10 +30,25 @@ const MainMenu: React.FC = () => {
             </header>
 
             <main className="flex-1 flex flex-col items-center justify-center px-4 relative">
-                <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-center mb-12">
+                <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-center mb-8">
                     <h2 className="text-[#181511] text-5xl md:text-7xl font-black mb-4 drop-shadow-md">Magic Kingdom</h2>
-                    <p className="text-[#8a7b60] text-lg md:text-xl font-medium glass-panel inline-block px-6 py-2 rounded-full">Choose your magical adventure, young wizard!</p>
+                    <p className="text-[#8a7b60] text-lg md:text-xl font-medium glass-panel inline-block px-6 py-2 rounded-full">Choose your magical adventure!</p>
                 </motion.div>
+
+                <div className="mb-8 w-full max-w-md">
+                    <div className="glass-panel p-2 rounded-full flex items-center shadow-lg border-2 border-white/50 focus-within:border-primary transition-colors">
+                        <div className="bg-primary/10 p-2 rounded-full mr-2">
+                            <span className="material-symbols-outlined text-primary">person</span>
+                        </div>
+                        <input
+                            type="text"
+                            placeholder="Enter your Wizard Name..."
+                            className="bg-transparent border-none outline-none text-lg font-bold text-[#181511] placeholder-gray-400 w-full"
+                            value={playerName}
+                            onChange={(e) => setPlayerName(e.target.value)}
+                        />
+                    </div>
+                </div>
 
                 <div className="grid md:grid-cols-2 gap-8 w-full max-w-4xl px-4">
                     <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => setGameState(GameState.NUMBER_GUESS)} className="group relative flex flex-col items-center p-8 glass-panel rounded-xl transition-all duration-300 border-b-8 border-magic-cyan">
